@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compound Interest Calculator</title>
+</head>
+<body>
+  <h2>Compound Interest Calculator</h2>
+
+  <h3>Principal Amount</h3>
+  <input type="number" id="principal" placeholder="Enter principal">
+
+  <h3>Annual Rate (%)</h3>
+  <input type="number" id="rate" placeholder="Enter rate">
+
+  <h3>Time (in Years)</h3>
+  <input type="number" id="time" placeholder="Enter time">
+
+  <h3>Compounds per Year</h3>
+  <input type="number" id="n" placeholder="e.g., 1 for yearly, 4 for quarterly">
+
+  <button id="calculateBtn">Calculate Compound Interest</button>
+
+  <h3>Result</h3>
+  <input type="text" id="result" placeholder="Interest to be paid" readonly>
+
+  <script>
+    document.getElementById("calculateBtn").addEventListener("click", () => {
+      const principal = parseFloat(document.getElementById("principal").value);
+      const rate = parseFloat(document.getElementById("rate").value);
+      const time = parseFloat(document.getElementById("time").value);
+      const n = parseFloat(document.getElementById("n").value);
+
+      if (isNaN(principal) || isNaN(rate) || isNaN(time) || isNaN(n)) {
+        alert("Please enter all values correctly!");
+        return;
+      }
+
+      // Compound Interest Formula: A = P * (1 + r/n)^(n*t)
+      const amount = principal * Math.pow((1 + rate / (100 * n)), n * time);
+      const interest = amount - principal;
+
+      document.getElementById("result").value = interest.toFixed(2);
+      console.log("Compound Interest:", interest);
+    });
+  </script>
+</body>
+</html>
